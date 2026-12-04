@@ -1,0 +1,19 @@
+{
+  "name": "demo-playwright-ui",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Démo du mode UI de Playwright sur une petite boutique locale",
+  "scripts": {
+    "app": "node server.mjs",
+    "ui": "playwright test --ui",
+    "test": "playwright test",
+    "test:verts": "playwright test --grep-invert @a-reparer",
+    "ci": "playwright test --config playwright.ci.config.ts",
+    "rapport": "playwright show-report rapport-ci",
+    "reset": "node scripts/reset.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2"
+  }
+}

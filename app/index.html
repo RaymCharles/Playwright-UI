@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>La Brûlerie de démo</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <h1>La Brûlerie de démo</h1>
+    <p>Boutique fictive pour apprendre Playwright</p>
+  </header>
+
+  <main>
+    <section aria-labelledby="titre-catalogue">
+      <div class="barre">
+        <h2 id="titre-catalogue">Nos cafés</h2>
+        <label>Rechercher <input id="recherche" type="search" placeholder="noisette, Pérou…"></label>
+      </div>
+      <p id="chargement" role="status">Chargement du catalogue…</p>
+      <ul id="catalogue" aria-label="Catalogue"></ul>
+    </section>
+
+    <section id="panier" aria-labelledby="titre-panier">
+      <h2 id="titre-panier">Panier</h2>
+      <p id="panier-vide">Votre panier est vide.</p>
+      <ul id="lignes" aria-label="Articles du panier"></ul>
+
+      <div id="suite" hidden>
+        <form id="form-promo">
+          <label for="code">Code promo</label>
+          <div class="ligne-champ">
+            <input id="code" name="code" autocomplete="off">
+            <button type="submit" class="discret">Appliquer</button>
+          </div>
+          <p id="message-promo" role="status"></p>
+        </form>
+
+        <p class="total">Total <strong data-testid="total"></strong></p>
+
+        <form id="form-commande">
+          <label for="email">Adresse e-mail</label>
+          <input id="email" name="email" type="email" required autocomplete="off">
+          <button type="submit">Passer commande</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="confirmation" hidden>
+      <h2>Merci pour votre commande !</h2>
+      <p>Numéro <strong id="numero"></strong>. Un récapitulatif part vers <span id="destinataire"></span>.</p>
+    </section>
+  </main>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
